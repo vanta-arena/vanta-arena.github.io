@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTA Arena – Competitive Gaming & Esports Management</title>
+<meta name="description" content="VANTA Arena is a prototype platform for managing tournaments, scrims, teams and player performance. Built for Competition.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="top">
+ <div class="wrap nav-in">
+  <a class="brand" href="#home" aria-label="VANTA home"><img src="assets/logo.svg" alt="" width="26" height="26"><span>VANTA</span></a>
+  <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <nav id="menu" class="menu" aria-label="Main">
+   <a href="#home">Home</a><a href="#features">Features</a><a href="#tournaments">Tournaments</a><a href="#teams">Teams</a><a href="#players">Players</a><a href="#pricing">Pricing</a><a href="arena.html">Arena</a>
+   <div class="nav-cta"><a class="btn ghost" href="login.html">Sign In</a><a class="btn primary" href="login.html#register">Get Started</a></div>
+  </nav>
+ </div>
+</header>
+<main>
+<section class="hero wrap" id="home">
+ <div class="hero-text">
+  <p class="kicker">The future of competitive gaming</p>
+  <h1>Everything Competitive Gaming Needs.</h1>
+  <p class="lead">Manage tournaments, organize scrims, build your team and track player performance — all in one platform.</p>
+  <div class="row"><a class="btn primary" href="arena.html">Explore VANTA Arena</a><a class="btn ghost" href="#features">Discover Features</a></div>
+  <p class="note">Prototype. All data on this page is demo content.</p>
+ </div>
+ <div class="dash" aria-label="Dashboard preview with demo data">
+  <aside class="d-side"><img src="assets/logo.svg" alt="" width="20" height="20">
+   <i class="on">Overview</i><i>Tournaments</i><i>Teams</i><i>Scrims</i><i>Rankings</i></aside>
+  <div class="d-main">
+   <div class="d-top"><b>Overview</b><span class="tag">Demo data</span></div>
+   <div class="stats"><div><small>Active tournaments</small><b>4</b></div><div><small>Teams</small><b>12</b></div><div><small>Scrims this week</small><b>9</b></div><div><small>Win rate</small><b>68%</b></div></div>
+   <div class="d-grid">
+    <div class="panel"><h4>Active tournaments</h4><ul><li>Demo Cup Alpha<em>Live</em></li><li>Weekend Open<em>Open</em></li><li>Scrim League<em>Live</em></li></ul></div>
+    <div class="panel"><h4>Recent matches</h4><ul><li>Team Alpha vs Team Beta<em>W 3–1</em></li><li>Team Alpha vs Team Gamma<em>L 1–2</em></li><li>Team Alpha vs Team Delta<em>W 3–0</em></li></ul></div>
+    <div class="panel"><h4>Team overview</h4><div class="bars"><span style="--h:80%"></span><span style="--h:55%"></span><span style="--h:90%"></span><span style="--h:65%"></span><span style="--h:75%"></span><span style="--h:95%"></span></div></div>
+    <div class="panel"><h4>Player rankings</h4><ol><li>DemoPlayer01<em>2,410</em></li><li>DemoPlayer02<em>2,355</em></li><li>DemoPlayer03<em>2,290</em></li></ol></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="wrap sec" id="features">
+ <h2>One platform for the whole organization</h2>
+ <div class="grid g3" id="feature-grid"></div>
+</section>
+
+<section class="band" id="tournaments"><div class="wrap sec">
+ <h2>Tournaments</h2><p class="sub">Demo data. These are not real events.</p>
+ <div class="filters" role="group" aria-label="Filter tournaments">
+  <label>Game <select id="f-game"><option value="all">All</option></select></label>
+  <label>Status <select id="f-status"><option value="all">All</option></select></label>
+ </div>
+ <div class="grid g3" id="t-grid" aria-live="polite"></div>
+</div></section>
+
+<section class="wrap sec" id="teams">
+ <h2>Teams</h2><p class="sub">Demo data. Select a card to see details.</p>
+ <div class="grid g3" id="team-grid"></div>
+</section>
+<section class="wrap sec nopt" id="players">
+ <h2>Players</h2><p class="sub">Demo data. Fictional players and statistics.</p>
+ <div class="grid g3" id="player-grid"></div>
+</section>
+
+<section class="band"><div class="wrap sec">
+ <h2>How it works</h2>
+ <ol class="grid g3 steps">
+  <li><b>Create your account</b><span>Set up a profile in minutes.</span></li>
+  <li><b>Build your team or join tournaments</b><span>Invite players or enter events.</span></li>
+  <li><b>Compete, track and improve</b><span>Review results and statistics over time.</span></li>
+ </ol>
+</div></section>
+
+<section class="wrap sec" id="pricing">
+ <h2>Pricing</h2><p class="sub">Planned pricing. No payments are available in this prototype.</p>
+ <div class="grid g2 price">
+  <article class="card"><h3>VANTA FREE</h3><p class="amt">$0<small>/month</small></p>
+   <ul><li>Player profiles</li><li>Basic team management</li><li>Tournament participation</li><li>Basic rankings</li><li>Scrim management</li></ul>
+   <a class="btn ghost" href="login.html#register">Get Started</a></article>
+  <article class="card hl"><h3>VANTA PRO <span class="tag">Planned</span></h3><p class="amt">$9.99<small>/month (planned price)</small></p>
+   <ul><li>Advanced statistics <em>planned</em></li><li>Advanced team analytics <em>planned</em></li><li>Automated tournament brackets <em>planned</em></li><li>Extended management tools <em>planned</em></li><li>Additional tournament features <em>planned</em></li></ul>
+   <button class="btn primary soon" data-msg="VANTA PRO">Join the waitlist</button></article>
+ </div>
+</section>
+
+<section class="wrap sec cta" id="cta">
+ <h2>Ready to Compete?</h2><p class="lead">Join the next generation of competitive gaming management.</p>
+ <a class="btn primary" href="login.html#register">Get Started</a>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in">
+ <div><a class="brand" href="#home"><img src="assets/logo.svg" alt="" width="22" height="22"><span>VANTA</span></a>
+  <p>Software for competitive gaming. Built for Competition.</p></div>
+ <div><h5>Product</h5><a href="#features">Features</a><a href="#tournaments">Tournaments</a><a href="#pricing">Pricing</a></div>
+ <div><h5>Company</h5><a href="#home">About (placeholder)</a><a href="legal.html#imprint">Imprint</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a></div>
+ <div><h5>Connect</h5><span>Social links: placeholder</span><span>Contact: placeholder</span></div>
+</div><p class="wrap copy">© 2026 VANTA. Prototype website. All tournaments, teams and players shown are demo content.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
