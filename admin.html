@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>VANTA Arena – Admin Panel (Demo)</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+ <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="26" height="26"><span>VANTA</span></a>
+ <a class="btn ghost" href="index.html">Back to website</a>
+</div></header>
+<main class="wrap sec">
+ <section id="gate" class="card" style="max-width:520px;margin:auto">
+  <h2 style="font-size:1.5rem">Admin sign-in</h2>
+  <p class="sub" style="margin-top:8px">Sign-in is not connected yet. Real admin access needs a backend that checks the account on the server. Until then, you can open a demo preview with fake data.</p>
+  <button class="btn primary" id="open">Open demo preview</button>
+ </section>
+ <section id="panel" hidden>
+  <div class="d-top" style="margin-bottom:18px"><h2 style="margin:0">Admin Panel</h2><span class="tag">Demo only, nothing is saved</span></div>
+  <div class="filters" role="tablist">
+   <button class="btn primary tab" data-t="users" role="tab">Users</button>
+   <button class="btn ghost tab" data-t="tour" role="tab">Tournaments</button>
+   <button class="btn ghost tab" data-t="set" role="tab">Settings</button>
+  </div>
+  <div id="users">
+   <label class="filters">Search <input id="q" type="search" placeholder="Name or email" style="background:var(--card);color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-left:6px"></label>
+   <div class="grid" id="ulist"></div>
+  </div>
+  <div id="tour" hidden><div class="grid" id="tlist"></div></div>
+  <div id="set" hidden><div class="grid" id="slist"></div></div>
+ </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>
