@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In – VANTA Arena</title>
+<meta name="description" content="Sign in to VANTA Arena or create a free account.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+ <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="26" height="26"><span>VANTA</span></a>
+ <a class="btn ghost" href="index.html">Back to website</a>
+</div></header>
+<main class="wrap sec auth">
+ <section class="card" style="max-width:440px;margin:auto">
+  <h2 id="title" style="font-size:1.6rem">Sign in</h2>
+  <p id="msg" role="alert" class="sub" style="margin:8px 0 16px"></p>
+  <form id="login" novalidate>
+   <label>Email<input type="email" id="l-email" autocomplete="email" required></label>
+   <label>Password<input type="password" id="l-pass" autocomplete="current-password" required></label>
+   <button class="btn primary" type="submit">Sign in</button>
+   <p class="sub" style="margin:16px 0 0">No account yet? <a href="#register" id="to-reg" class="lnk">Register now</a></p>
+  </form>
+  <form id="register" novalidate hidden>
+   <label>Email<input type="email" id="r-email" autocomplete="email" required></label>
+   <label>Username<input type="text" id="r-user" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required></label>
+   <small>3–20 characters: letters, numbers, underscore. Your profile will be at profile.html?u=username</small>
+   <label>Password<input type="password" id="r-pass" autocomplete="new-password" minlength="8" required></label>
+   <small>At least 8 characters.</small>
+   <button class="btn primary" type="submit">Create account</button>
+   <p class="sub" style="margin:16px 0 0">Already have an account? <a href="#login" id="to-log" class="lnk">Sign in</a></p>
+  </form>
+ </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="auth.js"></script><script src="login.js"></script>
+</body>
+</html>
