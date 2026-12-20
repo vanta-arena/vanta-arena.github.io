@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard – VANTA Arena</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <aside class="side" aria-label="Dashboard navigation">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
+  <a class="on" href="dashboard.html">Overview</a>
+  <a href="arena.html">Arena</a>
+  <a href="arena.html">Tournaments</a>
+  <a href="arena.html#teams">Teams</a>
+  <span class="si">Players <em>Soon</em></span>
+  <span class="si">Rankings <em>Soon</em></span>
+  <a href="profile.html" id="n-prof">Profile</a>
+  <a href="profile.html" id="n-set">Settings</a>
+ </aside>
+ <main class="amain auth">
+  <div class="atop"><div><h2 id="hi" style="margin:0">Dashboard</h2><p class="sub" id="state" style="margin:4px 0 0">Loading…</p></div><button class="btn ghost" id="out" hidden>Sign out</button></div>
+  <div class="dgrid" id="grid" hidden>
+   <section class="card wide"><h3>Quick actions</h3><div class="row"><a class="btn primary" href="arena.html">Create a tournament</a><a class="btn ghost" href="arena.html#teams">Create a team</a><a class="btn ghost" href="profile.html" id="q-prof">Edit profile</a></div></section>
+   <section class="card"><h3>My tournaments</h3><ul class="pl" id="l-tour"></ul></section>
+   <section class="card"><h3>My teams</h3><ul class="pl" id="l-team"></ul></section>
+   <section class="card"><h3>Created by me</h3><ul class="pl" id="l-own"></ul></section>
+   <section class="card"><h3>Profile</h3><p id="p-text"></p><div class="bar"><i id="p-bar" style="width:0"></i></div><a class="btn ghost" href="profile.html" id="p-link">Complete profile</a></section>
+  </div>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="auth.js"></script><script src="dashboard.js"></script>
+</body>
+</html>
