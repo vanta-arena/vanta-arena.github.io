@@ -12,7 +12,7 @@
  const db = vanta.db;
  async function go(userId) {
   const { data } = await db.from('profiles').select('username').eq('id', userId).maybeSingle();
-  location.href = data ? 'profile.html?u=' + encodeURIComponent(data.username) : 'profile.html';
+  location.href = 'dashboard.html';
  }
  $('#login').onsubmit = async e => {
   e.preventDefault();
