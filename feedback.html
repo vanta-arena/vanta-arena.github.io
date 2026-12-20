@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback and bug reports – VANTA Arena</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-app>
+<header class="nav"><div class="wrap nav-in">
+ <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
+ <div class="nav-cta" style="margin:0"><a class="btn ghost" href="arena.html">Arena</a><a class="btn primary" href="dashboard.html">Dashboard</a></div>
+</div></header>
+<main class="wrap sec auth"><section class="card" style="max-width:520px;margin:auto">
+ <h2 style="font-size:1.6rem">Feedback and bug reports</h2>
+ <p class="sub" style="margin:8px 0 16px">Tell us what works, what is broken and what you want next. You need to be signed in.</p>
+ <p id="msg" role="alert" class="sub"></p>
+ <form id="f" novalidate>
+  <label>Type<select id="kind" style="width:100%;margin:6px 0 0"><option value="feedback">Feedback</option><option value="bug">Bug report</option><option value="feature">Feature request</option></select></label>
+  <label>Message<textarea id="text" rows="6" maxlength="1000" placeholder="Describe what happened or what you would like (at least 10 characters)."></textarea></label>
+  <button class="btn primary" type="submit">Send</button>
+ </form>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="auth.js"></script>
+<script>
+(async () => {
+ const db = vanta.db, m = document.getElementById('msg'), f = document.getElementById('f');
+ const say = (t, bad) => { m.textContent = t; m.style.color = bad ? '#ff7a7a' : '#3ddc97'; };
+ if (!db) { f.hidden = true; return say('Backend not connected.', 1); }
+ const { data: { session } } = await db.auth.getSession();
+ if (!session) { f.hidden = true; m.style.color = ''; m.textContent = ''; const a = document.createElement('a'); a.href = 'login.html'; a.className = 'btn primary'; a.textContent = 'Sign in to send feedback'; return m.after(a); }
+ f.onsubmit = async e => {
+  e.preventDefault();
+  const message = document.getElementById('text').value.trim();
+  if (message.length < 10) return say('Please write at least 10 characters.', 1);
+  const { error } = await db.from('feedback').insert({ user_id: session.user.id, kind: document.getElementById('kind').value, message });
+  if (error) return say('Could not send. You may be banned, or supabase-v5.sql was not run.', 1);
+  f.reset(); say('Thank you. Your message was sent.');
+ };
+})();
+</script>
+<script src="icons.js"></script><script src="shell.js"></script>
+</body>
+</html>

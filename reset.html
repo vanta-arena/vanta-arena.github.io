@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reset password – VANTA Arena</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="authbody">
+<header class="nav"><div class="wrap nav-in"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><a class="btn ghost" href="login.html">Sign in</a></div></header>
+<main class="authpage auth"><aside class="authart"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><div><h2>Built for competition.</h2><p class="lead">Create tournaments, build teams and climb the rankings. Free during the Open Beta.</p></div><a class="lnk" href="index.html">Back to website</a></aside><div class="authform"><section class="card" style="max-width:440px;margin:auto">
+ <h2 style="font-size:1.6rem">Set a new password</h2>
+ <p id="msg" role="alert" class="sub" style="margin:8px 0 16px"></p>
+ <form id="f" novalidate>
+  <label>New password<input type="password" id="p1" autocomplete="new-password" minlength="8" required></label>
+  <label>Repeat password<input type="password" id="p2" autocomplete="new-password" required></label>
+  <button class="btn primary" type="submit">Save password</button>
+ </form>
+</section></div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="auth.js"></script>
+<script>
+(async () => {
+ const db = vanta.db, m = document.getElementById('msg');
+ const say = (t, bad) => { m.textContent = t; m.style.color = bad ? '#ff7a7a' : '#3ddc97'; };
+ if (!db) return say('Backend not connected.', 1);
+ const { data } = await db.auth.getSession();
+ if (!data.session) say('This reset link is invalid or expired. Request a new one on the sign-in page.', 1);
+ document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const a = document.getElementById('p1').value, b = document.getElementById('p2').value;
+  if (a.length < 8) return say('Password must be at least 8 characters.', 1);
+  if (a !== b) return say('The two passwords do not match.', 1);
+  const { error } = await db.auth.updateUser({ password: a });
+  if (error) return say('Could not save the password. The link may have expired.', 1);
+  say('Password saved. Redirecting…'); setTimeout(() => location.href = 'dashboard.html', 1200);
+ };
+})();
+</script>
+</body>
+</html>
