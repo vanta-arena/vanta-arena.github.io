@@ -1,0 +1,38 @@
+/* VANTA Arena homepage (FACEIT-style structure) */
+.fh .nav{height:72px}.fh .nav-in{height:72px}.fh .brand{font-size:1.3rem}
+.fh .menu a{font:600 .88rem var(--disp);letter-spacing:.08em;text-transform:uppercase}
+.fh .btn{border-radius:6px;height:46px;font-family:var(--disp);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.fh .btn.primary{box-shadow:0 0 0 1px rgba(90,162,255,.35),0 10px 34px rgba(31,107,255,.4)}
+.fh-hero{position:relative;min-height:calc(100vh - 72px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.fh-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 75% at 78% 45%,rgba(31,107,255,.3),transparent 70%),repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.028) 54px 55px)}
+.fh-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:56px 0 72px}
+.fh-h1{font:800 clamp(3rem,7.6vw,6.6rem)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:22px}
+.fh-h1 em{font-style:normal;color:var(--ac)}
+.fh-rot{font:700 clamp(1.1rem,2vw,1.5rem) var(--disp);text-transform:uppercase;letter-spacing:.1em;color:var(--ac2);margin-bottom:18px;min-height:2em}
+.fh-rot b{transition:opacity .3s}.fh-lead{color:var(--mute);font-size:1.15rem;max-width:34em;margin-bottom:30px}
+.deck{position:relative;height:470px}
+.dcard{position:absolute;width:260px;padding:20px;border-radius:14px;background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--line2);box-shadow:0 30px 70px rgba(0,0,0,.6);transition:transform .35s}
+.dcard small{display:block;color:var(--ac2);font:700 .72rem var(--disp);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.dcard h3{font-size:1.3rem}.dcard p{color:var(--mute);font-size:.9rem}
+.dc1{left:0;top:70px;transform:rotate(-7deg);z-index:1}.dc2{left:50%;top:0;margin-left:-110px;width:300px;min-height:330px;transform:rotate(1deg);z-index:3;border-color:rgba(90,162,255,.5);box-shadow:0 30px 80px rgba(31,107,255,.3)}.dc3{right:0;top:120px;transform:rotate(7deg);z-index:2}
+.dcard:hover{transform:rotate(0) translateY(-6px);z-index:5}.dc2 .avatar{width:110px;height:110px;font-size:2.4rem}
+.fh-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.fh-stats div{padding:34px 24px;border-right:1px solid var(--line)}.fh-stats div:last-child{border:0}
+.fh-stats b{display:block;font:800 clamp(2.4rem,4.4vw,3.8rem)/1 var(--disp)}.fh-stats small{color:var(--mute);font:600 .8rem var(--disp);letter-spacing:.12em;text-transform:uppercase}
+.fh-sec{padding:104px 0}.fh-eye{display:flex;align-items:center;gap:12px;color:var(--ac2);font:700 .85rem var(--disp);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}.fh-eye::before{content:"";width:34px;height:2px;background:var(--ac)}
+.fh-h2{font:800 clamp(2.2rem,5vw,4.2rem)/.95 var(--disp);text-transform:uppercase;letter-spacing:-.02em;margin-bottom:18px}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}.steps3>div{padding:30px 28px 30px 0;border-right:1px solid var(--line);padding-left:28px}.steps3>div:first-child{padding-left:0}.steps3>div:last-child{border:0}
+.steps3 span{display:block;font:800 4.4rem/1 var(--disp);color:transparent;-webkit-text-stroke:1px rgba(90,162,255,.7);margin-bottom:10px}.steps3 h3{font-size:1.4rem;text-transform:uppercase}.steps3 p{color:var(--mute)}
+.fb{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:44px 0}.fb.rev>:first-child{order:2}
+.fb ul{list-style:none;padding:0;margin:20px 0 28px}.fb li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative;color:var(--mute)}.fb li::before{content:"";position:absolute;left:0;top:19px;width:12px;height:2px;background:var(--ac)}
+.panel{background:linear-gradient(160deg,var(--s2),var(--s1));border:1px solid var(--line2);border-radius:16px;padding:24px;min-height:260px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.fh .tcard{border-radius:10px}.fh .tbanner{height:140px}.fh .tbody h3{font-size:1.25rem;text-transform:uppercase}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}.fgrid article{background:var(--s1);padding:30px;transition:background .2s}.fgrid article:hover{background:var(--s2)}.fgrid h3{text-transform:uppercase;font-size:1.15rem}
+.fh-beta{background:linear-gradient(115deg,#0a3fb8,#1f6bff 60%,#4d8dff);padding:96px 0;position:relative;overflow:hidden}.fh-beta::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.06) 54px 55px)}.fh-beta .wrap{position:relative;text-align:center}
+.fh-beta .fh-h2{font-size:clamp(2.4rem,6vw,5rem)}.fh-beta p{max-width:36em;margin:0 auto 28px;color:rgba(255,255,255,.85);font-size:1.15rem}.fh-beta .btn{background:#fff;color:#050607;border:0;box-shadow:none}.fh-beta .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
+.fh details summary{font:700 1.15rem var(--disp);text-transform:uppercase;letter-spacing:.03em;padding:6px 0}
+.fh-foot{position:relative;overflow:hidden;background:var(--s1);border-top:1px solid var(--line);padding-top:64px}.fh-foot .foot-in{position:relative;z-index:1}
+.fh-mark{font:800 clamp(5rem,22vw,19rem)/.8 var(--disp);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);text-align:center;margin-top:36px;user-select:none}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:1000px){.fh-in,.fb{grid-template-columns:1fr}.fb.rev>:first-child{order:0}.fgrid,.steps3{grid-template-columns:1fr 1fr}.fh-stats{grid-template-columns:1fr 1fr}.fh-stats div{border-bottom:1px solid var(--line)}.deck{height:430px;max-width:560px;margin:0 auto;width:100%}}
+@media(max-width:760px){.fgrid,.steps3{grid-template-columns:1fr}.steps3>div{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}.deck{height:auto;display:grid;gap:14px}.dcard,.dc2{position:static;width:auto;min-height:0;margin:0;transform:none}.dc2{order:-1}.fh-sec{padding:64px 0}.fh-hero{min-height:0}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
