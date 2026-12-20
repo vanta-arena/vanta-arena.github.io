@@ -4,7 +4,7 @@
  const note = (t, bad) => { const m = $('#note'); m.textContent = t; m.style.color = bad ? '#ff7a7a' : '#3ddc97'; };
  const empty = t => $('#list').replaceChildren(el('p', 'empty', t));
  const fmt = d => new Date(d).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
- let me = null, canAct = false, isAdmin = false, tab = 'tournaments';
+ let me = null, canAct = false, isAdmin = false, tab = location.hash === '#teams' ? 'teams' : 'tournaments';
  async function load() {
   const T = tab === 'tournaments', child = T ? 'tournament_entries' : 'team_members', key = T ? 'tournament_id' : 'team_id';
   const cols = T ? 'id,name,game,format,max_players,status,description,starts_at,owner,tournament_entries(user_id,profiles(username))' : 'id,name,game,tag,description,owner,team_members(user_id,profiles(username))';
