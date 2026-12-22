@@ -12,7 +12,7 @@
  const db = vanta.db;
  async function go(userId) {
   const { data } = await db.from('profiles').select('username').eq('id', userId).maybeSingle();
-  location.href = 'dashboard.html';
+  location.href = 'dashboard';
  }
  $('#login').onsubmit = async e => {
   e.preventDefault();
@@ -41,7 +41,7 @@
   if (!db) return say('Backend not connected. Add your Supabase keys in config.js.');
   const email = $('#l-email').value.trim();
   if (!email) return say('Enter your email above first.');
-  await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('reset.html', location.href).href });
+  await db.auth.resetPasswordForEmail(email, { redirectTo: new URL('reset', location.href).href });
   say('If an account exists for this email, a reset link is on its way.', false);
  };
 })();

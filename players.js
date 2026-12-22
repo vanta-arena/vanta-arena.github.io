@@ -13,7 +13,7 @@
   const rows = pr.data.filter(p => (g === 'all' || p.main_game === g) && ((p.username + ' ' + (p.display_name || '')).toLowerCase().includes(q)));
   if (!rows.length) return say(pr.data.length ? 'No player matches your search.' : 'No players yet.');
   list.replaceChildren(...rows.map(p => {
-   const a = el('a', 'card pcard'); a.href = 'profile.html?u=' + encodeURIComponent(p.username);
+   const a = el('a', 'card pcard'); a.href = 'profile?u=' + encodeURIComponent(p.username);
    const av = p.avatar_url ? Object.assign(el('img', 'avatar'), { src: p.avatar_url, alt: '' }) : el('div', 'avatar', p.username[0].toUpperCase());
    const m = el('div', 'meta'); [p.main_game, ...(teamOf[idOf[p.username]] || []).slice(0, 2)].filter(Boolean).forEach(x => m.append(el('span', '', x)));
    a.append(av, el('h3', '', p.display_name || p.username), el('p', 'sub', '@' + p.username + (p.role === 'admin' ? ', admin' : '')), m);

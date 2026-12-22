@@ -7,10 +7,10 @@
 <title>Reset password – VANTA Arena</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head>
+<script>if(location.protocol.indexOf("http")==0&&/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+location.search+location.hash)}</script></head>
 <body class="authbody">
-<header class="nav"><div class="wrap nav-in"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><a class="btn ghost" href="login.html">Sign in</a></div></header>
-<main class="authpage auth"><aside class="authart"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><div><h2>Built for competition.</h2><p class="lead">Create tournaments, build teams and climb the rankings. Free during the Open Beta.</p></div><a class="lnk" href="index.html">Back to website</a></aside><div class="authform"><section class="card" style="max-width:440px;margin:auto">
+<header class="nav"><div class="wrap nav-in"><a class="brand" href="./"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><a class="btn ghost" href="login">Sign in</a></div></header>
+<main class="authpage auth"><aside class="authart"><a class="brand" href="./"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><div><h2>Built for competition.</h2><p class="lead">Create tournaments, build teams and climb the rankings. Free during the Open Beta.</p></div><a class="lnk" href="./">Back to website</a></aside><div class="authform"><section class="card" style="max-width:440px;margin:auto">
  <h2 style="font-size:1.6rem">Set a new password</h2>
  <p id="msg" role="alert" class="sub" style="margin:8px 0 16px"></p>
  <form id="f" novalidate>
@@ -35,7 +35,7 @@
   if (a !== b) return say('The two passwords do not match.', 1);
   const { error } = await db.auth.updateUser({ password: a });
   if (error) return say('Could not save the password. The link may have expired.', 1);
-  say('Password saved. Redirecting…'); setTimeout(() => location.href = 'dashboard.html', 1200);
+  say('Password saved. Redirecting…'); setTimeout(() => location.href = 'dashboard', 1200);
  };
 })();
 </script>

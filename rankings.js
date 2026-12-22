@@ -15,7 +15,7 @@
  $('rows').replaceChildren(...rows.map((r, i) => {
   const p = info[r.id] || {}, tr = el('tr'), c = (x, n) => { const d = el('td', '', x); if (n) d.style.padding = '12px 8px'; return d; };
   const who = el('td'), a = el('a', 'lnk', p.display_name || p.username || 'Player'), av = p.avatar_url ? Object.assign(el('img', 'mini'), { src: p.avatar_url, alt: '' }) : el('span', 'mini', (p.username || '?')[0].toUpperCase());
-  a.href = 'profile.html?u=' + encodeURIComponent(p.username || ''); who.append(av, a);
+  a.href = 'profile?u=' + encodeURIComponent(p.username || ''); who.append(av, a);
   const rate = el('td'), bar = el('div', 'bar'), fill = el('i'); fill.style.width = Math.round(r.rate * 100) + '%'; bar.append(fill); rate.append(el('span', '', Math.round(r.rate * 100) + '%'), bar);
   tr.append(c('#' + (i + 1), 1), who, c(r.w, 1), c(r.l, 1), rate, c(r.w * 3, 1)); return tr;
  }));

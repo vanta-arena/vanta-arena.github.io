@@ -6,11 +6,11 @@
 <title>Profile – VANTA Arena</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<style>.pf{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.pf .avatar{width:120px;height:120px;font-size:2.6rem;margin:0;flex:none;position:relative;z-index:1}.pf>div{position:relative;z-index:1;min-width:0}.pf h1{margin-bottom:4px}.pbio{margin-top:14px;max-width:46em}@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}</style></head>
+<style>.pf{display:flex;gap:26px;align-items:center;flex-wrap:wrap}.pf .avatar{width:120px;height:120px;font-size:2.6rem;margin:0;flex:none;position:relative;z-index:1}.pf>div{position:relative;z-index:1;min-width:0}.pf h1{margin-bottom:4px}.pbio{margin-top:14px;max-width:46em}@media(max-width:800px){.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}</style><script>if(location.protocol.indexOf("http")==0&&/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+location.search+location.hash)}</script></head>
 <body data-app>
 <header class="nav"><div class="wrap nav-in">
- <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
- <div class="nav-cta" style="margin:0"><a class="btn ghost" href="arena.html">Arena</a><button class="btn ghost" id="out" hidden>Sign out</button><a class="btn ghost" href="index.html">Home</a></div>
+ <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
+ <div class="nav-cta" style="margin:0"><a class="btn ghost" href="arena">Arena</a><button class="btn ghost" id="out" hidden>Sign out</button><a class="btn ghost" href="./">Home</a></div>
 </div></header>
 <main class="wrap sec auth">
  <div id="box"><p class="sub">Loading…</p></div>
@@ -24,7 +24,7 @@
  const show = t => box.replaceChildren(el('p', 'sub', t));
  if (!db) return show('Backend not connected. Add your Supabase keys in config.js.');
  const { data: { session } } = await db.auth.getSession(), me = session && session.user;
- if (me) { const o = $('#out'); o.hidden = false; o.onclick = async () => { await db.auth.signOut(); location.href = 'login.html'; }; }
+ if (me) { const o = $('#out'); o.hidden = false; o.onclick = async () => { await db.auth.signOut(); location.href = 'login'; }; }
  const cols = 'id,username,role,banned,created_at,display_name,bio,main_game,discord,avatar_url';
  let u = new URLSearchParams(location.search).get('u');
  if (!u && me) { const { data } = await db.from('profiles').select('username').eq('id', me.id).maybeSingle(); u = data && data.username; }
@@ -66,7 +66,7 @@
  const grid = el('div', 'cols');
  grid.append(
   list('Teams', teams.map(t => () => { const li = el('li'); li.append(el('span', '', t.name)); if (t.tag) li.append(el('span', 'tag', t.tag)); return li; }), 'Not in a team yet.'),
-  list('Tournaments', ents.map(t => () => { const li = el('li'), a = el('a', 'lnk', t.name); a.href = 'tournament.html?id=' + t.id; const d = el('div'); d.append(a, el('small', '', t.game)); li.append(d, el('span', 'status ' + t.status, t.status)); return li; }), 'No tournaments joined yet.'));
+  list('Tournaments', ents.map(t => () => { const li = el('li'), a = el('a', 'lnk', t.name); a.href = 'tournament?id=' + t.id; const d = el('div'); d.append(a, el('small', '', t.game)); li.append(d, el('span', 'status ' + t.status, t.status)); return li; }), 'No tournaments joined yet.'));
  box.append(grid);
  if (!mine) return;
 

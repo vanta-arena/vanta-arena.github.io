@@ -7,19 +7,19 @@
 <title>Dashboard – VANTA Arena</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head>
+<script>if(location.protocol.indexOf("http")==0&&/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+location.search+location.hash)}</script></head>
 <body data-app>
 <main class="page auth">
  <section class="banner"><p class="sub" id="state">Loading…</p><h1 id="hi">Dashboard</h1>
-  <div class="row"><a class="btn primary" href="arena.html">Create a tournament</a><a class="btn ghost" href="arena.html#teams">Create a team</a><a class="btn ghost" id="q-prof" href="profile.html">Edit profile</a></div></section>
+  <div class="row"><a class="btn primary" href="arena">Create a tournament</a><a class="btn ghost" href="arena#teams">Create a team</a><a class="btn ghost" id="q-prof" href="profile">Edit profile</a></div></section>
  <div id="grid" hidden>
-  <section class="card" id="next" hidden style="margin-bottom:18px"><h3 id="next-t"></h3><p class="sub" id="next-s" style="margin-bottom:14px"></p><a class="btn primary" id="next-a" href="arena.html">View tournament</a></section>
+  <section class="card" id="next" hidden style="margin-bottom:18px"><h3 id="next-t"></h3><p class="sub" id="next-s" style="margin-bottom:14px"></p><a class="btn primary" id="next-a" href="arena">View tournament</a></section>
   <div class="tiles"><div class="tile"><small>Tournaments joined</small><b id="t-j">0</b></div><div class="tile"><small>Teams</small><b id="t-t">0</b></div><div class="tile"><small>Match wins</small><b id="t-w">0</b></div><div class="tile"><small>Win rate</small><b id="t-r">–</b></div></div>
   <div class="cols">
    <section class="card"><h3>My tournaments</h3><ul class="pl" id="l-tour"></ul></section>
    <section class="card"><h3>My teams</h3><ul class="pl" id="l-team"></ul></section>
    <section class="card"><h3>Created by me</h3><ul class="pl" id="l-own"></ul></section>
-   <section class="card"><h3>Profile</h3><p class="sub" id="p-text"></p><div class="bar"><i id="p-bar" style="width:0"></i></div><a class="btn ghost" href="profile.html" id="p-link" style="margin-top:8px">Complete profile</a></section>
+   <section class="card"><h3>Profile</h3><p class="sub" id="p-text"></p><div class="bar"><i id="p-bar" style="width:0"></i></div><a class="btn ghost" href="profile" id="p-link" style="margin-top:8px">Complete profile</a></section>
   </div>
  </div>
 </main>

@@ -7,13 +7,13 @@
 <meta name="description" content="Sign in to VANTA Arena or create a free account.">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head>
+<script>if(location.protocol.indexOf("http")==0&&/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+location.search+location.hash)}</script></head>
 <body class="authbody">
 <header class="nav"><div class="wrap nav-in">
- <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
- <a class="btn ghost" href="index.html">Back to website</a>
+ <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
+ <a class="btn ghost" href="./">Back to website</a>
 </div></header>
-<main class="authpage auth"><aside class="authart"><a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><div><h2>Built for competition.</h2><p class="lead">Create tournaments, build teams and climb the rankings. Free during the Open Beta.</p></div><a class="lnk" href="index.html">Back to website</a></aside><div class="authform">
+<main class="authpage auth"><aside class="authart"><a class="brand" href="./"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a><div><h2>Built for competition.</h2><p class="lead">Create tournaments, build teams and climb the rankings. Free during the Open Beta.</p></div><a class="lnk" href="./">Back to website</a></aside><div class="authform">
  <section class="card" style="max-width:440px;margin:auto">
   <h2 id="title" style="font-size:1.6rem">Sign in</h2>
   <p id="msg" role="alert" class="sub" style="margin:8px 0 16px"></p>
@@ -27,7 +27,7 @@
   <form id="register" novalidate hidden>
    <label>Email<input type="email" id="r-email" autocomplete="email" required></label>
    <label>Username<input type="text" id="r-user" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" required></label>
-   <small>3–20 characters: letters, numbers, underscore. Your profile will be at profile.html?u=username</small>
+   <small>3–20 characters: letters, numbers, underscore. Your profile will be at profile?u=username</small>
    <label>Password<input type="password" id="r-pass" autocomplete="new-password" minlength="8" required></label>
    <small>At least 8 characters.</small>
    <button class="btn primary" type="submit">Create account</button>

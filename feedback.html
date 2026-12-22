@@ -6,11 +6,11 @@
 <title>Feedback and bug reports – VANTA Arena</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head>
+<script>if(location.protocol.indexOf("http")==0&&/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+location.search+location.hash)}</script></head>
 <body data-app>
 <header class="nav"><div class="wrap nav-in">
- <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
- <div class="nav-cta" style="margin:0"><a class="btn ghost" href="arena.html">Arena</a><a class="btn primary" href="dashboard.html">Dashboard</a></div>
+ <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="33" height="26"><span>VANTA</span></a>
+ <div class="nav-cta" style="margin:0"><a class="btn ghost" href="arena">Arena</a><a class="btn primary" href="dashboard">Dashboard</a></div>
 </div></header>
 <main class="wrap sec auth"><section class="card" style="max-width:520px;margin:auto">
  <h2 style="font-size:1.6rem">Feedback and bug reports</h2>
@@ -30,7 +30,7 @@
  const say = (t, bad) => { m.textContent = t; m.style.color = bad ? '#ff7a7a' : '#3ddc97'; };
  if (!db) { f.hidden = true; return say('Backend not connected.', 1); }
  const { data: { session } } = await db.auth.getSession();
- if (!session) { f.hidden = true; m.style.color = ''; m.textContent = ''; const a = document.createElement('a'); a.href = 'login.html'; a.className = 'btn primary'; a.textContent = 'Sign in to send feedback'; return m.after(a); }
+ if (!session) { f.hidden = true; m.style.color = ''; m.textContent = ''; const a = document.createElement('a'); a.href = 'login'; a.className = 'btn primary'; a.textContent = 'Sign in to send feedback'; return m.after(a); }
  f.onsubmit = async e => {
   e.preventDefault();
   const message = document.getElementById('text').value.trim();
