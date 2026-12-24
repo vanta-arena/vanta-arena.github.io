@@ -3,7 +3,7 @@
  const main = document.querySelector('main'); if (!main) return;
  body.classList.add('app-mode');
  const here = (location.pathname.split('/').pop().replace(/\.html$/, '') || 'index') + (location.hash === '#teams' ? '#teams' : '');
- const nav = [['Overview', 'dashboard', 'grid'], ['Arena', 'arena', 'trophy'], ['Players', 'players', 'user'], ['Teams', 'arena#teams', 'users'], ['Rankings', 'rankings', 'chart']];
+ const nav = [['Overview', 'dashboard', 'grid'], ['Arena', 'arena', 'trophy'], ['Players', 'players', 'user'], ['Teams', 'arena#teams', 'users'], ['Spaces', 'spaces', 'users'], ['Rankings', 'rankings', 'chart']];
  const acc = [['Profile', 'profile', 'user'], ['Feedback', 'feedback', 'msg']];
  const link = ([t, h, i]) => `<a class="it${here === h ? ' on' : ''}" href="${h}" title="${t}">${viIcon(i)}<span class="lbl">${t}</span></a>`;
  const shell = document.createElement('div'); shell.className = 'shell';

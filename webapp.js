@@ -23,6 +23,7 @@
  const drawTop = () => {
   const r = (location.hash.replace(/^#\/?/, '') || 'games').split('/')[0], nav = $('#nav'); nav.replaceChildren();
   [['games', 'Games', 0], ['activities', 'Activities', 1], ['teams', 'Teams', 0], ['feed', 'Feed', 1]].filter(x => !x[2] || me).forEach(([k, t]) => nav.append(link(r === k || (k === 'games' && r === 'game') ? 'on' : '', t, '#/' + (k === 'games' ? '' : k))));
+  nav.append(link('', 'Spaces', 'spaces'));
   const w = el('div', 'mnw'), b = el('button', '', '···'); b.setAttribute('aria-label', 'More'); const m = el('div', 'mn');
   const add = (h, items) => { m.append(el('h5', '', h)); items.forEach(([t, u]) => m.append(link('', t, u))); };
   add('General', [['Help and feedback', 'feedback']]);
