@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VANTA Arena App</title>
+<meta name="description" content="Browse games, tournaments and teams on VANTA Arena.">
+<meta name="theme-color" content="#0e1320">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="webapp.css">
+<script>if(location.protocol.indexOf("http")==0&&/\.html$/.test(location.pathname)){history.replaceState(null,"",location.pathname.replace(/\.html$/,"").replace(/\/index$/,"/")+location.search+location.hash)}</script>
+</head>
+<body>
+<div class="ap">
+ <header class="tb">
+  <a class="lg" href="./" aria-label="VANTA Arena"><img src="assets/logo.svg" alt="V."><span class="hide-m">ARENA</span></a>
+  <nav id="nav" aria-label="App"></nav>
+  <div class="sr"><input id="q" type="search" placeholder="Search tournaments and teams" autocomplete="off" aria-label="Search"><div class="dd" id="dd"></div></div>
+  <div class="act" id="act"></div>
+ </header>
+ <aside class="rl" id="rl" aria-label="Games"></aside>
+ <main class="mc" id="mc"><p class="em2">Loading…</p></main>
+ <aside class="rp" id="rp" hidden></aside>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.75.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="auth.js"></script><script src="webapp.js"></script>
+</body>
+</html>
