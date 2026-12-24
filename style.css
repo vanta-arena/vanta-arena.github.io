@@ -99,3 +99,5 @@ details{border-top:1px solid var(--line);padding:16px 0}details:last-of-type{bor
  .g3,.g2,.tiles{grid-template-columns:1fr}.sec{padding:56px 0}.hero{padding:56px 0 48px}.foot-in{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.gimg{float:right;width:56px;height:75px;object-fit:cover;border-radius:8px;margin:0 0 8px 14px;border:1px solid var(--line)}

@@ -15,7 +15,7 @@
   if (!rows.length) return empty(data.length ? 'Nothing matches your search.' : T ? 'No tournaments yet. Create the first one.' : 'No teams yet. Create the first one.');
   $('#list').replaceChildren(...rows.map(r => {
    const list = r[child], joined = me && list.some(x => x.user_id === me.id), open = !T || r.status === 'open', full = T && list.length >= r.max_players;
-   const c = el('article', 'card'), m = el('div', 'meta');
+   const c = el('article', 'card'), m = el('div', 'meta'); { const gp = vanta.gameImg(r.game); if (gp) { const im = el('img', 'gimg'); im.src = gp; im.alt = ''; im.loading = 'lazy'; c.append(im); } }
    [r.game, T ? r.format : '', list.length + (T ? ' / ' + r.max_players + ' players' : ' members'), T && r.starts_at ? 'Starts ' + fmt(r.starts_at) : ''].filter(Boolean).forEach(x => m.append(el('span', '', x)));
    const h = el('h3'); if (T) { const a = el('a', 'lnk', r.name); a.href = 'tournament?id=' + r.id; h.append(a); } else h.textContent = (r.tag ? '[' + r.tag.toUpperCase() + '] ' : '') + r.name; c.append(h, m);
    if (T) c.append(el('span', 'status ' + (r.status === 'open' || r.status === 'live' ? r.status : ''), r.status));

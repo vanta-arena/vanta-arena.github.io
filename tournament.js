@@ -75,6 +75,7 @@
   const facts = el('div', 'facts');
   [['Game', t.game], ['Format', t.format], ['Players', list.length + ' / ' + t.max_players], ['Starts', t.starts_at ? new Date(t.starts_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not set'], ['Organizer', t.organizer ? t.organizer.username : 'Unknown']]
    .forEach(([k, v]) => { const d = el('div'); d.append(el('small', '', k), el('b', '', v)); facts.append(d); });
+  { const gp = vanta.gameImg(t.game); if (gp) { const im = el('img', 'gimg'); im.src = gp; im.alt = ''; head.append(im); } }
   head.append(top, facts);
   const tabs = el('div', 'tabs'), panels = {};
   const mk = (k, label, node) => { const b = el('button', '', label); b.onclick = () => { Object.keys(panels).forEach(x => { panels[x].hidden = x !== k; }); tabs.querySelectorAll('button').forEach(y => y.classList.toggle('on', y === b)); }; tabs.append(b); node.hidden = true; panels[k] = node; return b; };
