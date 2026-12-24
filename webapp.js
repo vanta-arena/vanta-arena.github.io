@@ -2,7 +2,7 @@
  const $ = s => document.querySelector(s), db = vanta.db, mc = $('#mc');
  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
  const link = (c, x, h) => { const a = el('a', c, x); a.href = h; return a; };
- const G = [['Fortnite', '', '#1f6bff', '#0d1b3d', 'fortnite'], ['Rocket League', '', '#1f6bff', '#0d1b3d', 'rocket-league'], ['Valorant', '', '#1f6bff', '#0d1b3d', 'valorant'], ['Counter-Strike 2', '', '#1f6bff', '#0d1b3d', 'counter-strike-2'], ['League of Legends', '', '#1f6bff', '#0d1b3d', 'league-of-legends'], ['Dota 2', '', '#1f6bff', '#0d1b3d', 'dota-2'], ['Apex Legends', '', '#1f6bff', '#0d1b3d', 'apex-legends'], ['Overwatch 2', '', '#1f6bff', '#0d1b3d', 'overwatch-2'], ['Rainbow Six Siege', '', '#1f6bff', '#0d1b3d', 'rainbow-six-siege'], ['Call of Duty: Warzone', '', '#1f6bff', '#0d1b3d', 'call-of-duty-warzone'], ['EA Sports FC 26', '', '#1f6bff', '#0d1b3d', 'ea-sports-fc-26'], ['Tekken 8', '', '#1f6bff', '#0d1b3d', 'tekken-8'], ['Street Fighter 6', '', '#1f6bff', '#0d1b3d', 'street-fighter-6'], ['Marvel Rivals', '', '#1f6bff', '#0d1b3d', 'marvel-rivals'], ['Teamfight Tactics', '', '#1f6bff', '#0d1b3d', 'teamfight-tactics'], ['Brawl Stars', '', '#1f6bff', '#0d1b3d', 'brawl-stars'], ['Clash Royale', '', '#1f6bff', '#0d1b3d', 'clash-royale'], ['Mobile Legends: Bang Bang', '', '#1f6bff', '#0d1b3d', 'mobile-legends'], ['Garena Free Fire', '', '#1f6bff', '#0d1b3d', 'free-fire'], ['PUBG: Battlegrounds', '', '#1f6bff', '#0d1b3d', 'pubg'], ['Other', 'MORE', '#1f6bff', '#0d1b3d', '']];
+ const G = [['Fortnite', '', '#111847', '#1c1c35', 'fortnite'], ['Rocket League', '', '#7a0b10', '#481a1a', 'rocket-league'], ['Valorant', '', '#8b5156', '#130d0f', 'valorant'], ['Counter-Strike 2', '', '#c09159', '#5e5e5e', 'counter-strike-2'], ['League of Legends', '', '#241848', '#595938', 'league-of-legends'], ['Dota 2', '', '#755032', '#695a3f', 'dota-2'], ['Apex Legends', '', '#52bcd3', '#060d18', 'apex-legends'], ['Overwatch 2', '', '#699abb', '#341c1c', 'overwatch-2'], ['Rainbow Six Siege', '', '#863f3f', '#3f1210', 'rainbow-six-siege'], ['Call of Duty: Warzone', '', '#9fa5ad', '#5d5e5e', 'call-of-duty-warzone'], ['EA Sports FC 26', '', '#09221b', '#332a28', 'ea-sports-fc-26'], ['Tekken 8', '', '#050912', '#09090e', 'tekken-8'], ['Street Fighter 6', '', '#0a091d', '#2a2031', 'street-fighter-6'], ['Marvel Rivals', '', '#813c3a', '#463435', 'marvel-rivals'], ['Teamfight Tactics', '', '#313f6a', '#717168', 'teamfight-tactics'], ['Brawl Stars', '', '#cb9060', '#321716', 'brawl-stars'], ['Clash Royale', '', '#4a82c2', '#495869', 'clash-royale'], ['Mobile Legends: Bang Bang', '', '#1e2040', '#2b1818', 'mobile-legends'], ['Garena Free Fire', '', '#5080ac', '#39515d', 'free-fire'], ['PUBG: Battlegrounds', '', '#8a7f7d', '#5c5551', 'pubg'], ['Other', 'MORE', '#1f6bff', '#0d1b3d', '']];
  const gi = n => G.find(g => g[0] === n) || G[G.length - 1], grad = n => { const g = gi(n); return g[4] ? 'url(assets/games/' + g[4] + '.webp) center top/cover, #0d1b3d' : 'linear-gradient(135deg,' + g[2] + ',' + g[3] + ')'; }, lab = n => gi(n)[4] ? '' : gi(n)[1];
  const fmt = d => d ? new Date(d).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
  const cnt = r => (r && r[0] && r[0].count) || 0, esc = s => s.replace(/[\\%_,()]/g, ' ');
@@ -42,7 +42,7 @@
  const closeMenus = keep => document.querySelectorAll('.mn').forEach(x => { if (x !== keep) x.classList.remove('open'); });
  document.addEventListener('click', () => { closeMenus(); $('#dd').classList.remove('open'); });
  const drawRail = () => {
-  const r = $('#rl'); r.replaceChildren(); G.forEach(g => { const a = link('', g[4] ? '' : g[1], '#/game/' + encodeURIComponent(g[0])); a.style.background = grad(g[0]); a.title = g[0]; r.append(a); });
+  const r = $('#rl'); r.replaceChildren(); G.filter(g => g[4]).forEach(g => { const a = link('', g[4] ? '' : g[1], '#/game/' + encodeURIComponent(g[0])); a.style.background = grad(g[0]); a.title = g[0]; r.append(a); });
   if (me) { r.append(el('hr')); mine.teams.forEach(t => { const a = link('', (t.tag || t.name.slice(0, 2)).slice(0, 3).toUpperCase(), 'arena#teams'); a.style.background = '#1b2540'; a.title = t.name; r.append(a); }); }
   const p = link('plus', '+', 'arena'); p.title = 'Create a tournament'; r.append(p);
  };
@@ -75,7 +75,7 @@
  // ---------- views
  const home = async () => {
   const bn = el('section', 'bn'); bn.append(el('h1', '', 'Make your next win count'), el('p', '', 'Join tournaments for 20 popular games. Free during the Open Beta.'), link('bt p', 'Compete', '#/game/Fortnite'));
-  const gr = el('div', 'gr'); G.forEach(g => { const a = link('gt', '', '#/game/' + encodeURIComponent(g[0])); const im = el('div', 'im', g[4] ? '' : g[0]); im.style.background = grad(g[0]); a.append(im, el('span', 'n', g[0])); gr.append(a); });
+  const gr = el('div', 'gr'); G.filter(g => g[4]).forEach(g => { const a = link('gt', '', '#/game/' + encodeURIComponent(g[0])); const im = el('div', 'im', g[4] ? '' : g[0]); im.style.background = grad(g[0]); a.append(im, el('span', 'n', g[0])); gr.append(a); });
   const [t, m] = await Promise.all([db.from('tournaments').select(TC).in('status', ['open', 'live', 'closed']).order('created_at', { ascending: false }).limit(40), db.from('teams').select(MC).order('created_at', { ascending: false }).limit(40)]);
   const T = (t.data || []).sort((a, b) => cnt(b.tournament_entries) - cnt(a.tournament_entries)).slice(0, 8), M = (m.data || []).sort((a, b) => cnt(b.team_members) - cnt(a.team_members)).slice(0, 8);
   const d = el('div'); d.append(bn, wrap(sec('Browse games'), gr, orgBanner('Become an organizer', 'Create a tournament for free, open registration and run your bracket.', 'Create a tournament', 'arena'), sec('Popular tournaments', ['Show all', '#/game/Fortnite']), grid(T, tcard, 'No tournaments yet. Be the first to create one.'), sec('Popular teams', ['View all', '#/teams']), tcircles(M)));
@@ -83,14 +83,14 @@
  };
  const game = async name => {
   const g = gi(name), t = await db.from('tournaments').select(TC).eq('game', g[0]).order('created_at', { ascending: false }).limit(60), m = await db.from('teams').select(MC).eq('game', g[0]).order('created_at', { ascending: false }).limit(40);
-  const T = t.data || [], M = m.data || [], hd = el('section', 'hd2'); hd.style.setProperty('--g', grad(g[0]));
+  const T = t.data || [], M = m.data || [], hd = el('section', 'hd2'); hd.style.setProperty('--g', grad(g[0])); hd.style.setProperty('--c1', g[2]); hd.style.setProperty('--c2', g[3]); hd.append(el('div', 'art'));
   const inn = el('div', 'in'), ic = el('div', 'ic2', g[4] ? '' : 'Other'); ic.style.setProperty('--g', grad(g[0])); inn.append(ic, el('h1', '', g[0]), link('bt p', 'Create', 'arena')); hd.append(inn);
   const body = el('div'), tabs = el('div', 'tabs'), cur = tab.g || 'Overview', draw = k => { tab.g = k; tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === k)); body.replaceChildren();
    if (k === 'Overview') body.append(sec('Upcoming tournaments'), grid(T.filter(x => x.status !== 'completed').slice(0, 8), tcard, 'No upcoming tournaments for this game yet.'), sec('Teams'), tcircles(M.slice(0, 8)));
    else if (k === 'Tournaments') body.append(sec('All tournaments'), grid(T, tcard, 'No tournaments for this game yet.'));
    else body.append(sec('Teams'), tcircles(M)); };
   ['Overview', 'Tournaments', 'Teams'].forEach(k => { const b = el('button', '', k); b.onclick = () => draw(k); tabs.append(b); });
-  const d = el('div'); d.append(hd, wrap(tabs, body)); draw(cur); return d;
+  const d = el('div'); d.append(hd, wrap(tabs, body)); draw(cur); mc.style.background = 'linear-gradient(180deg,' + g[2] + '55,var(--bg) 520px)'; return d;
  };
  const teams = async () => {
   const m = await db.from('teams').select(MC).order('created_at', { ascending: false }).limit(60), M = (m.data || []).sort((a, b) => cnt(b.team_members) - cnt(a.team_members));
@@ -135,7 +135,7 @@
  // ---------- router
  const route = async () => {
   const my = ++tok, parts = location.hash.replace(/^#\/?/, '').split('/'), r = parts[0] || 'games'; drawTop();
-  mc.replaceChildren(el('p', 'em2', 'Loading…')); document.title = 'VANTA Arena App';
+  mc.style.background = ''; mc.replaceChildren(el('p', 'em2', 'Loading…')); document.title = 'VANTA Arena App';
   let v; try { v = r === 'game' ? await game(decodeURIComponent(parts[1] || 'Fortnite')) : r === 'teams' ? await teams() : r === 'activities' ? await acts() : r === 'feed' ? await feed() : await home(); } catch (e) { v = el('p', 'em2', 'Could not load this page. Did you run all SQL files in Supabase?'); }
   if (my !== tok) return; mc.replaceChildren(v); mc.scrollTop = 0;
  };
