@@ -2,8 +2,8 @@
  const $ = s => document.querySelector(s), db = vanta.db, mc = $('#mc');
  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
  const link = (c, x, h) => { const a = el('a', c, x); a.href = h; return a; };
- const G = [['Fortnite', 'FN', '#6a3df0', '#1f6bff'], ['Rocket League', 'RL', '#ff7a1a', '#1f4fd8'], ['Valorant', 'VA', '#ff4655', '#2a1240'], ['Other', 'MORE', '#1f6bff', '#0d1b3d']];
- const gi = n => G.find(g => g[0] === n) || G[3], grad = n => 'linear-gradient(135deg,' + gi(n)[2] + ',' + gi(n)[3] + ')';
+ const G = [['Fortnite', '', '#1f6bff', '#0d1b3d', 'fortnite'], ['Rocket League', '', '#1f6bff', '#0d1b3d', 'rocket-league'], ['Valorant', '', '#1f6bff', '#0d1b3d', 'valorant'], ['Counter-Strike 2', '', '#1f6bff', '#0d1b3d', 'counter-strike-2'], ['League of Legends', '', '#1f6bff', '#0d1b3d', 'league-of-legends'], ['Dota 2', '', '#1f6bff', '#0d1b3d', 'dota-2'], ['Apex Legends', '', '#1f6bff', '#0d1b3d', 'apex-legends'], ['Overwatch 2', '', '#1f6bff', '#0d1b3d', 'overwatch-2'], ['Rainbow Six Siege', '', '#1f6bff', '#0d1b3d', 'rainbow-six-siege'], ['Call of Duty: Warzone', '', '#1f6bff', '#0d1b3d', 'call-of-duty-warzone'], ['EA Sports FC 26', '', '#1f6bff', '#0d1b3d', 'ea-sports-fc-26'], ['Tekken 8', '', '#1f6bff', '#0d1b3d', 'tekken-8'], ['Street Fighter 6', '', '#1f6bff', '#0d1b3d', 'street-fighter-6'], ['Marvel Rivals', '', '#1f6bff', '#0d1b3d', 'marvel-rivals'], ['Teamfight Tactics', '', '#1f6bff', '#0d1b3d', 'teamfight-tactics'], ['Brawl Stars', '', '#1f6bff', '#0d1b3d', 'brawl-stars'], ['Clash Royale', '', '#1f6bff', '#0d1b3d', 'clash-royale'], ['Mobile Legends: Bang Bang', '', '#1f6bff', '#0d1b3d', 'mobile-legends'], ['Garena Free Fire', '', '#1f6bff', '#0d1b3d', 'free-fire'], ['PUBG: Battlegrounds', '', '#1f6bff', '#0d1b3d', 'pubg'], ['Other', 'MORE', '#1f6bff', '#0d1b3d', '']];
+ const gi = n => G.find(g => g[0] === n) || G[G.length - 1], grad = n => { const g = gi(n); return g[4] ? 'url(assets/games/' + g[4] + '.webp) center top/cover, #0d1b3d' : 'linear-gradient(135deg,' + g[2] + ',' + g[3] + ')'; }, lab = n => gi(n)[4] ? '' : gi(n)[1];
  const fmt = d => d ? new Date(d).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
  const cnt = r => (r && r[0] && r[0].count) || 0, esc = s => s.replace(/[\\%_,()]/g, ' ');
  const TC = 'id,name,game,format,max_players,status,starts_at,created_at,owner,tournament_entries(count)';
@@ -42,7 +42,7 @@
  const closeMenus = keep => document.querySelectorAll('.mn').forEach(x => { if (x !== keep) x.classList.remove('open'); });
  document.addEventListener('click', () => { closeMenus(); $('#dd').classList.remove('open'); });
  const drawRail = () => {
-  const r = $('#rl'); r.replaceChildren(); G.forEach(g => { const a = link('', g[1], '#/game/' + encodeURIComponent(g[0])); a.style.background = grad(g[0]); a.title = g[0]; r.append(a); });
+  const r = $('#rl'); r.replaceChildren(); G.forEach(g => { const a = link('', g[4] ? '' : g[1], '#/game/' + encodeURIComponent(g[0])); a.style.background = grad(g[0]); a.title = g[0]; r.append(a); });
   if (me) { r.append(el('hr')); mine.teams.forEach(t => { const a = link('', (t.tag || t.name.slice(0, 2)).slice(0, 3).toUpperCase(), 'arena#teams'); a.style.background = '#1b2540'; a.title = t.name; r.append(a); }); }
   const p = link('plus', '+', 'arena'); p.title = 'Create a tournament'; r.append(p);
  };
@@ -64,7 +64,7 @@
    if (!T.length && !M.length) dd.append(el('p', '', 'Nothing found.')); dd.classList.add('open'); }, 250); });
  $('#dd').onclick = e => e.stopPropagation(); $('#q').onclick = e => e.stopPropagation();
  // ---------- pieces
- const tcard = t => { const a = link('tc', '', 'tournament?id=' + t.id); const ar = el('div', 'ar', gi(t.game)[1]); ar.style.background = grad(t.game); ar.append(el('b', '', t.status)); const b = el('div', 'bd');
+ const tcard = t => { const a = link('tc', '', 'tournament?id=' + t.id); const ar = el('div', 'ar', lab(t.game)); ar.style.background = grad(t.game); ar.append(el('b', '', t.status)); const b = el('div', 'bd');
   b.append(el('small', '', t.starts_at ? fmt(t.starts_at) : 'No start date'), el('strong', '', t.name), el('small', '', t.game + ' · ' + (t.format || '') + ' · ' + cnt(t.tournament_entries) + '/' + t.max_players + ' players')); a.append(ar, b); return a; };
  const grid = (items, mk, empty) => { if (!items.length) return el('div', 'em2', empty); const g = el('div', 'tg'); items.forEach(i => g.append(mk(i))); return g; };
  const tcircles = items => { if (!items.length) return el('div', 'em2', 'No teams yet. Create the first one.'); const c = el('div', 'cr'); items.forEach(t => { const d = el('a', 'cc'); d.href = 'arena#teams'; const ci = el('div', 'c', (t.tag || t.name.slice(0, 2)).slice(0, 4).toUpperCase()); ci.style.background = grad(t.game); d.append(ci, el('b', '', t.name), el('small', '', cnt(t.team_members) + ' members')); c.append(d); }); return c; };
@@ -74,8 +74,8 @@
  const gate = (t) => { const d = el('div', 'in pg'); d.append(el('h1', '', t), el('div', 'em2')); const e = d.lastChild; e.append(el('b', '', 'Log in to see this page.'), link('bt p', 'Log in', 'login')); e.append(document.createTextNode(' '), link('bt', 'Sign up', 'login#register')); return d; };
  // ---------- views
  const home = async () => {
-  const bn = el('section', 'bn'); bn.append(el('h1', '', 'Make your next win count'), el('p', '', 'Compete in Fortnite, Rocket League and Valorant tournaments. Free during the Open Beta.'), link('bt p', 'Compete', '#/game/Fortnite'));
-  const gr = el('div', 'gr'); G.forEach(g => { const a = link('gt', '', '#/game/' + encodeURIComponent(g[0])); const im = el('div', 'im', g[0]); im.style.background = grad(g[0]); a.append(im); gr.append(a); });
+  const bn = el('section', 'bn'); bn.append(el('h1', '', 'Make your next win count'), el('p', '', 'Join tournaments for 20 popular games. Free during the Open Beta.'), link('bt p', 'Compete', '#/game/Fortnite'));
+  const gr = el('div', 'gr'); G.forEach(g => { const a = link('gt', '', '#/game/' + encodeURIComponent(g[0])); const im = el('div', 'im', g[4] ? '' : g[0]); im.style.background = grad(g[0]); a.append(im, el('span', 'n', g[0])); gr.append(a); });
   const [t, m] = await Promise.all([db.from('tournaments').select(TC).in('status', ['open', 'live', 'closed']).order('created_at', { ascending: false }).limit(40), db.from('teams').select(MC).order('created_at', { ascending: false }).limit(40)]);
   const T = (t.data || []).sort((a, b) => cnt(b.tournament_entries) - cnt(a.tournament_entries)).slice(0, 8), M = (m.data || []).sort((a, b) => cnt(b.team_members) - cnt(a.team_members)).slice(0, 8);
   const d = el('div'); d.append(bn, wrap(sec('Browse games'), gr, orgBanner('Become an organizer', 'Create a tournament for free, open registration and run your bracket.', 'Create a tournament', 'arena'), sec('Popular tournaments', ['Show all', '#/game/Fortnite']), grid(T, tcard, 'No tournaments yet. Be the first to create one.'), sec('Popular teams', ['View all', '#/teams']), tcircles(M)));
@@ -84,7 +84,7 @@
  const game = async name => {
   const g = gi(name), t = await db.from('tournaments').select(TC).eq('game', g[0]).order('created_at', { ascending: false }).limit(60), m = await db.from('teams').select(MC).eq('game', g[0]).order('created_at', { ascending: false }).limit(40);
   const T = t.data || [], M = m.data || [], hd = el('section', 'hd2'); hd.style.setProperty('--g', grad(g[0]));
-  const inn = el('div', 'in'), ic = el('div', 'ic2', g[1] === 'MORE' ? 'Other' : g[1]); ic.style.setProperty('--g', grad(g[0])); inn.append(ic, el('h1', '', g[0]), link('bt p', 'Create', 'arena')); hd.append(inn);
+  const inn = el('div', 'in'), ic = el('div', 'ic2', g[4] ? '' : 'Other'); ic.style.setProperty('--g', grad(g[0])); inn.append(ic, el('h1', '', g[0]), link('bt p', 'Create', 'arena')); hd.append(inn);
   const body = el('div'), tabs = el('div', 'tabs'), cur = tab.g || 'Overview', draw = k => { tab.g = k; tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.textContent === k)); body.replaceChildren();
    if (k === 'Overview') body.append(sec('Upcoming tournaments'), grid(T.filter(x => x.status !== 'completed').slice(0, 8), tcard, 'No upcoming tournaments for this game yet.'), sec('Teams'), tcircles(M.slice(0, 8)));
    else if (k === 'Tournaments') body.append(sec('All tournaments'), grid(T, tcard, 'No tournaments for this game yet.'));
@@ -114,7 +114,7 @@
    else M.forEach(x => { const win = x.winner === me.id, opp = names[x.p1 === me.id ? x.p2 : x.p1] || 'Unknown', r = el('div', 'mr'), l = el('div'); l.append(el('b', '', 'vs ' + opp), el('small', '', (x.tournaments ? x.tournaments.name : '') + ' · Round ' + x.round)); r.append(l, el('span', win ? 'w1' : 'l1', (win ? 'Won ' : 'Lost ') + (x.s1 != null ? (x.p1 === me.id ? x.s1 + '–' + x.s2 : x.s2 + '–' + x.s1) : ''))); body.append(r); }); };
   ['Ongoing', 'Hosting', 'Past tournaments', 'Past matches'].forEach(k => { const b = el('button', '', k); b.onclick = () => draw(k); tabs.append(b); }); draw(tab.a || 'Ongoing'); return d;
  };
- const tcardMini = t => { const a = link('tc', '', 'tournament?id=' + t.id), ar = el('div', 'ar', gi(t.game)[1]); ar.style.background = grad(t.game); ar.append(el('b', '', t.status)); const b = el('div', 'bd'); b.append(el('small', '', t.game), el('strong', '', t.name)); if (t.starts_at) b.append(el('small', '', fmt(t.starts_at))); a.append(ar, b); return a; };
+ const tcardMini = t => { const a = link('tc', '', 'tournament?id=' + t.id), ar = el('div', 'ar', lab(t.game)); ar.style.background = grad(t.game); ar.append(el('b', '', t.status)); const b = el('div', 'bd'); b.append(el('small', '', t.game), el('strong', '', t.name)); if (t.starts_at) b.append(el('small', '', fmt(t.starts_at))); a.append(ar, b); return a; };
  const feed = async () => {
   if (!me) return gate('Feed');
   const [t, m, p] = await Promise.all([db.from('tournaments').select('id,name,game,created_at,profiles(username)').order('created_at', { ascending: false }).limit(15), db.from('teams').select('id,name,tag,game,created_at,profiles(username)').order('created_at', { ascending: false }).limit(15), db.from('profiles').select('username,created_at').eq('banned', false).order('created_at', { ascending: false }).limit(15)]);
