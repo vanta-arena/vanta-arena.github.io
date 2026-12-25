@@ -58,6 +58,33 @@
  if (!me) box.append(Object.assign(el('a', 'btn primary', 'Sign in to join'), { href: 'login' }));
  else if (owner) { const b = btn('Edit space', () => b.replaceWith(form(s))); box.append(b, btn('Delete space', async e => { if (e.target.textContent !== 'Click again to delete') return e.target.textContent = 'Click again to delete'; const { error } = await db.from('spaces').delete().eq('id', s.id); if (error) return note('Could not delete the space.'); location.href = 'spaces'; })); }
  else box.append(member ? btn('Leave space', () => run(db.from('space_members').delete().eq('space_id', s.id).eq('user_id', me))) : btn('Join space', () => run(db.from('space_members').insert({ space_id: s.id, user_id: me })), 'btn primary'));
+ // news and members are public, moderators come from supabase-v9.sql
+ const [mem, news] = await Promise.all([
+  db.from('space_members').select('user_id,role,profiles(username)').eq('space_id', s.id).limit(200),
+  db.from('space_news').select('id,title,body,created_at,profiles(username)').eq('space_id', s.id).order('id', { ascending: false }).limit(20)]);
+ const staff = owner || (!mem.error && mem.data.some(m => m.user_id === me && m.role === 'moderator'));
+ if (mem.error || news.error) box.append(el('p', 'empty', 'Announcements and roles are not set up yet (supabase-v9.sql).'));
+ else {
+  const feed = el('section', 'card'); feed.append(el('h3', '', 'Announcements'));
+  if (staff) {
+   const nf = el('form'), t = Object.assign(el('input'), { required: true, minLength: 3, maxLength: 80, placeholder: 'Title' }), b = Object.assign(el('textarea'), { required: true, maxLength: 1000, rows: 3, placeholder: 'What is new?' });
+   t.setAttribute('aria-label', 'Announcement title'); b.setAttribute('aria-label', 'Announcement text');
+   nf.append(t, b, el('button', 'btn primary', 'Publish'));
+   nf.onsubmit = e => { e.preventDefault(); if (t.value.trim().length < 3 || !b.value.trim()) return note('Enter a title (3+ characters) and a text.'); run(db.from('space_news').insert({ space_id: s.id, user_id: me, title: t.value.trim(), body: b.value.trim() })); };
+   feed.append(nf);
+  }
+  news.data.forEach(n => { const a = el('article'), body = el('p', '', n.body); body.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere'; a.append(el('h4', '', n.title), el('small', '', n.profiles.username + ' · ' + new Date(n.created_at).toLocaleDateString('en-GB')), body); if (staff) a.append(btn('Delete announcement', () => run(db.from('space_news').delete().eq('id', n.id)))); feed.append(a); });
+  if (!news.data.length) feed.append(el('p', 'empty', 'No announcements yet.'));
+  const people = el('section', 'card'), ul = el('ul', 'pl'); people.append(el('h3', '', 'Members'), ul);
+  const rank = m => m.user_id === s.owner ? 0 : m.role === 'moderator' ? 1 : 2;
+  mem.data.sort((a, b) => rank(a) - rank(b)).forEach(m => {
+   const li = el('li'), a = el('a', 'lnk', m.profiles.username); a.href = 'profile?u=' + encodeURIComponent(m.profiles.username);
+   li.append(a, el('span', 'tag', ['Owner', 'Moderator', 'Member'][rank(m)]));
+   if (owner && m.user_id !== s.owner) li.append(btn(m.role === 'moderator' ? 'Remove moderator' : 'Make moderator', () => run(db.from('space_members').update({ role: m.role === 'moderator' ? 'member' : 'moderator' }).eq('space_id', s.id).eq('user_id', m.user_id))));
+   ul.append(li);
+  });
+  box.append(feed, people);
+ }
  if (!member) return;
 
  const chat = el('section', 'card'), list = el('div', 'msgs'), f = el('form'), input = Object.assign(el('input'), { maxLength: 500, placeholder: 'Write a message', required: true });
@@ -68,7 +95,7 @@
   const { data, error } = await db.from('space_posts').select('id,user_id,body,created_at,profiles(username)').eq('space_id', s.id).order('id', { ascending: false }).limit(100);
   if (error) return note('Could not load the chat.');
   const key = data.map(p => p.id).join(); if (key === last && list.childElementCount) return; last = key;
-  list.replaceChildren(...data.reverse().map(p => { const d = el('p'); d.append(el('b', '', p.profiles.username + ': '), p.body); if (p.user_id === me || owner) d.append(' ', btn('Delete', async () => { await db.from('space_posts').delete().eq('id', p.id); load(); })); return d; }));
+  list.replaceChildren(...data.reverse().map(p => { const d = el('p'); d.append(el('b', '', p.profiles.username + ': '), p.body); if (p.user_id === me || staff) d.append(' ', btn('Delete', async () => { await db.from('space_posts').delete().eq('id', p.id); load(); })); return d; }));
   if (!data.length) list.append(el('p', 'empty', 'No messages yet.'));
   list.scrollTop = list.scrollHeight;
  }
