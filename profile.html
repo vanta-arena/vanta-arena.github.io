@@ -25,7 +25,8 @@
  if (!db) return show('Backend not connected. Add your Supabase keys in config.js.');
  const { data: { session } } = await db.auth.getSession(), me = session && session.user;
  if (me) { const o = $('#out'); o.hidden = false; o.onclick = async () => { await db.auth.signOut(); location.href = 'login'; }; }
- const cols = 'id,username,role,banned,created_at,display_name,bio,main_game,discord,avatar_url';
+ const cols = '*';
+ const regions = ['Europe','North America','South America','Asia','Oceania','Middle East','Africa'];
  let u = new URLSearchParams(location.search).get('u');
  if (!u && me) { const { data } = await db.from('profiles').select('username').eq('id', me.id).maybeSingle(); u = data && data.username; }
  if (!u) return show('No profile selected. Sign in to see your own profile.');
@@ -46,21 +47,24 @@
  const who = el('div'); who.append(el('p', 'kicker', mine ? 'Your profile' : 'Player profile'), el('h1', '', p.display_name || p.username));
  if (p.display_name) who.append(el('p', 'sub', '@' + p.username));
  const tags = el('div', 'chips');
- [p.role === 'admin' ? 'Admin' : 'Player', p.banned && 'Banned', 'Joined ' + new Date(p.created_at).toLocaleDateString('en-GB'), p.main_game && 'Main game: ' + p.main_game, p.discord && 'Discord: ' + p.discord]
+ [p.role === 'admin' ? 'Admin' : 'Player', p.banned && 'Banned', 'Joined ' + new Date(p.created_at).toLocaleDateString('en-GB'), p.main_game && 'Main game: ' + p.main_game, p.region, p.looking_for_team && 'Looking for a team', p.discord && 'Discord: ' + p.discord]
   .filter(Boolean).forEach((t, i) => tags.append(el('span', 'tag', t)));
  who.append(tags);
  if (p.bio) who.append(el('p', 'sub pbio', p.bio));
- ban.append(av, who); box.replaceChildren(ban);
+ const share = el('button', 'btn', 'Copy profile link'); share.type = 'button';
+ share.onclick = () => navigator.clipboard.writeText(location.origin + location.pathname + '?u=' + encodeURIComponent(p.username)).then(() => { share.textContent = 'Link copied'; }, () => { share.textContent = 'Copy failed'; });
+ who.append(share); ban.append(av, who); box.replaceChildren(ban);
+ if (p.banner_url) { const i = Object.assign(el('img'), { src: p.banner_url, alt: '' }); i.style.cssText = 'width:100%;aspect-ratio:4/1;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px'; box.prepend(i); }
 
  // data
  const [tm, tr, ms] = await Promise.all([
   db.from('team_members').select('teams(name,tag)').eq('user_id', p.id),
   db.from('tournament_entries').select('tournaments(id,name,game,status)').eq('user_id', p.id),
-  db.from('matches').select('p1,p2,winner').not('winner', 'is', null).not('p1', 'is', null).not('p2', 'is', null).or('p1.eq.' + p.id + ',p2.eq.' + p.id)]);
+  db.from('matches').select('p1,p2,winner,s1,s2,round,tournaments(id,name,game,created_at)').not('winner', 'is', null).not('p1', 'is', null).not('p2', 'is', null).or('p1.eq.' + p.id + ',p2.eq.' + p.id)]);
  const teams = (tm.data || []).map(x => x.teams).filter(Boolean), ents = (tr.data || []).map(x => x.tournaments).filter(Boolean);
  const played = ms.data || [], wins = played.filter(m => m.winner === p.id).length;
  const tiles = el('div', 'tiles');
- [['Wins', wins], ['Losses', played.length - wins], ['Points', wins * 3], ['Tournaments', ents.length]].forEach(([l, v]) => { const t = el('div', 'tile'); t.append(el('small', '', l), el('b', '', String(v))); tiles.append(t); });
+ [['Wins', wins], ['Losses', played.length - wins], ['Win rate', played.length ? Math.round(wins / played.length * 100) + '%' : '–'], ['Tournaments', ents.length]].forEach(([l, v]) => { const t = el('div', 'tile'); t.append(el('small', '', l), el('b', '', String(v))); tiles.append(t); });
  box.append(tiles);
  const list = (title, items, empty) => { const c = el('section', 'card'); c.append(el('h3', '', title)); const ul = el('ul', 'pl'); if (!items.length) ul.append(el('li', 'empty', empty)); items.forEach(f => ul.append(f())); c.append(ul); return c; };
  const grid = el('div', 'cols');
@@ -68,27 +72,46 @@
   list('Teams', teams.map(t => () => { const li = el('li'); li.append(el('span', '', t.name)); if (t.tag) li.append(el('span', 'tag', t.tag)); return li; }), 'Not in a team yet.'),
   list('Tournaments', ents.map(t => () => { const li = el('li'), a = el('a', 'lnk', t.name); a.href = 'tournament?id=' + t.id; const d = el('div'); d.append(a, el('small', '', t.game)); li.append(d, el('span', 'status ' + t.status, t.status)); return li; }), 'No tournaments joined yet.'));
  box.append(grid);
+
+ // results per game and match history, from VANTA tournament matches only
+ const opp = m => m.p1 === p.id ? m.p2 : m.p1, ids = [...new Set(played.map(opp))];
+ const { data: os } = ids.length ? await db.from('profiles').select('id,username').in('id', ids) : { data: [] };
+ const names = Object.fromEntries((os || []).map(o => [o.id, o.username])), per = {};
+ played.forEach(m => { const g = per[m.tournaments.game] || (per[m.tournaments.game] = [0, 0]); g[m.winner === p.id ? 0 : 1]++; });
+ const row = (title, sub, tag, cls) => () => { const li = el('li'), d = el('div'); d.append(title, el('small', '', sub)); li.append(d, el('span', cls, tag)); return li; };
+ const more = el('div', 'cols');
+ more.append(
+  list('Results by game', Object.entries(per).map(([g, [w, l]]) => row(el('span', '', g), 'Wins: ' + w + ' · Losses: ' + l, Math.round(w / (w + l) * 100) + '%', 'tag')), 'No finished matches yet.'),
+  list('Match history', [...played].sort((a, b) => b.tournaments.created_at.localeCompare(a.tournaments.created_at) || b.round - a.round).slice(0, 20).map(m => { const a = el('a', 'lnk', 'vs ' + (names[opp(m)] || 'Player')); a.href = 'profile?u=' + encodeURIComponent(names[opp(m)] || ''); const score = m.s1 == null || m.s2 == null ? '' : ' · ' + (m.p1 === p.id ? m.s1 + ':' + m.s2 : m.s2 + ':' + m.s1); return row(a, m.tournaments.name + ' · ' + m.tournaments.game + score, m.winner === p.id ? 'Win' : 'Loss', 'tag'); }), 'No finished matches yet.'));
+ box.append(more);
  if (!mine) return;
 
  // edit form
  const f = el('form', 'card'); f.noValidate = true; f.style.marginTop = '18px'; f.id = 'edit';
- f.innerHTML = '<h3>Edit profile</h3><p class="sub" style="margin-bottom:16px">Everything here is visible to other players.</p><div class="cols"><div><label>Profile picture (PNG, JPG or WebP, max 1 MB)<input type="file" id="e-av" accept="image/png,image/jpeg,image/webp"></label><label>Display name<input id="e-dn" maxlength="30"></label><label>Main game<input id="e-game" maxlength="30"></label></div><div><label>Discord username<input id="e-dc" maxlength="40"></label><label>Bio<textarea id="e-bio" maxlength="200" rows="5"></textarea></label></div></div><button class="btn primary" type="submit" style="max-width:220px">Save profile</button><p class="sub" id="e-note" role="alert" style="margin:10px 0 0"></p>';
+ f.innerHTML = '<h3>Edit profile</h3><p class="sub" style="margin-bottom:16px">Everything here is visible to other players.</p><div class="cols"><div><label>Profile picture (PNG, JPG or WebP, max 1 MB)<input type="file" id="e-av" accept="image/png,image/jpeg,image/webp"></label><label>Banner (PNG, JPG or WebP, max 1 MB)<input type="file" id="e-bn" accept="image/png,image/jpeg,image/webp"></label><label>Display name<input id="e-dn" maxlength="30"></label><label>Main game<select id="e-game" style="display:block;width:100%;margin-top:6px"></select></label></div><div><label>Region<select id="e-rg" style="display:block;width:100%;margin-top:6px"></select></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="e-lft" style="width:auto;margin:0">I am looking for a team</label><label>Discord username<input id="e-dc" maxlength="40"></label><label>Bio<textarea id="e-bio" maxlength="200" rows="5"></textarea></label></div></div><button class="btn primary" type="submit" style="max-width:220px">Save profile</button><p class="sub" id="e-note" role="alert" style="margin:10px 0 0"></p>';
  box.append(f);
  const n = (t, bad) => { const m = $('#e-note'); m.textContent = t; m.style.color = bad ? '#ff7a7a' : '#3ddc97'; };
- $('#e-dn').value = p.display_name || ''; $('#e-bio').value = p.bio || ''; $('#e-game').value = p.main_game || ''; $('#e-dc').value = p.discord || '';
+ $('#e-dn').value = p.display_name || ''; $('#e-bio').value = p.bio || ''; // keep an older free-text value selectable so saving does not erase it
+ const games = !p.main_game || vanta.games.includes(p.main_game) ? vanta.games : [p.main_game, ...vanta.games];
+ $('#e-game').add(new Option('No main game', ''));
+ games.forEach(g => $('#e-game').add(new Option(g, g)));
+ $('#e-game').value = p.main_game || ''; $('#e-dc').value = p.discord || '';
+ $('#e-rg').add(new Option('No region', '')); regions.forEach(r => $('#e-rg').add(new Option(r, r))); $('#e-rg').value = p.region || ''; $('#e-lft').checked = !!p.looking_for_team;
  f.onsubmit = async e => {
   e.preventDefault(); n('Saving…');
-  let avatar_url = p.avatar_url; const file = $('#e-av').files[0];
-  if (file) {
-   if (file.size > 1048576 || !/^image\/(png|jpeg|webp)$/.test(file.type)) return n('Picture must be PNG, JPG or WebP and under 1 MB.', 1);
-   const path = me.id + '/avatar.' + file.type.split('/')[1];
+  let avatar_url = p.avatar_url, banner_url = p.banner_url;
+  for (const [input, name] of [['#e-av', 'avatar'], ['#e-bn', 'banner']]) {
+   const file = $(input).files[0]; if (!file) continue;
+   if (file.size > 1048576 || !/^image\/(png|jpeg|webp)$/.test(file.type)) return n('Pictures must be PNG, JPG or WebP and under 1 MB.', 1);
+   const path = me.id + '/' + name + '.' + file.type.split('/')[1];
    const up = await db.storage.from('avatars').upload(path, file, { upsert: true, contentType: file.type });
    if (up.error) return n('Picture upload failed.', 1);
-   avatar_url = db.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+   const url = db.storage.from('avatars').getPublicUrl(path).data.publicUrl + '?v=' + Date.now();
+   name === 'avatar' ? avatar_url = url : banner_url = url;
   }
   const v = id => $(id).value.trim() || null;
-  const { error } = await db.from('profiles').update({ display_name: v('#e-dn'), bio: v('#e-bio'), main_game: v('#e-game'), discord: v('#e-dc'), avatar_url }).eq('id', me.id);
-  if (error) return n('Could not save your profile.', 1);
+  const { error } = await db.from('profiles').update({ display_name: v('#e-dn'), bio: v('#e-bio'), main_game: v('#e-game'), discord: v('#e-dc'), avatar_url, banner_url, region: v('#e-rg'), looking_for_team: $('#e-lft').checked }).eq('id', me.id);
+  if (error) return n('Could not save your profile. Did you run supabase-v8.sql?', 1);
   n('Saved.'); setTimeout(() => location.reload(), 600);
  };
 })();

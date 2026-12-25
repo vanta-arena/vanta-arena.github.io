@@ -15,7 +15,8 @@
 </div></header>
 <main class="wrap sec">
  <h2>Player rankings</h2>
- <p class="sub">Based on completed tournament matches. 3 points per win. Byes do not count.</p>
+ <p class="sub">Based on completed tournament matches. Ranked separately for each game. 3 points per win. Byes do not count. Region is set by each player.</p>
+ <div class="filters"><label>Game<select id="fg"></select></label><label>Region<select id="fr"><option value="">All regions</option></select></label></div>
  <section class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Rank</th><th>Player</th><th>Wins</th><th>Losses</th><th>Win rate</th><th>Points</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="empty" id="note" style="margin-top:14px">Loading…</p></section>
 </main>
