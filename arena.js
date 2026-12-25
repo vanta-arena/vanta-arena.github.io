@@ -4,6 +4,11 @@
  const note = (t, bad) => { const m = $('#note'); m.textContent = t; m.style.color = bad ? '#ff7a7a' : '#3ddc97'; };
  const empty = t => $('#list').replaceChildren(el('p', 'empty', t));
  const fmt = d => new Date(d).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+ // modes per game. Games change their modes, so keep this list up to date.
+ const br = 'Battle Royale ', MODES = { 'Fortnite': [br + 'Solo', br + 'Duos', br + 'Trios', br + 'Squads', 'Zero Build Solo', 'Zero Build Duos', 'Zero Build Squads', 'Creative 1v1', 'Creative custom map'], 'Rocket League': ['1v1', '2v2', '3v3'], 'Valorant': ['Unrated 5v5', 'Swiftplay', 'Team Deathmatch'], 'Counter-Strike 2': ['Competitive 5v5', 'Wingman 2v2', '1v1'], 'League of Legends': ["Summoner's Rift 5v5", 'ARAM', '1v1'], 'Dota 2': ['Captains Mode', 'All Pick', '1v1 Mid'], 'Apex Legends': [br + 'Trios', br + 'Duos'], 'Overwatch 2': ['Competitive rules', '1v1 custom'], 'Rainbow Six Siege': ['Bomb 5v5', '1v1 custom'], 'Call of Duty: Warzone': [br + 'Solos', br + 'Duos', br + 'Trios', br + 'Quads', 'Resurgence'], 'EA Sports FC 26': ['1v1', '2v2', 'Clubs 11v11'], 'Tekken 8': ['1v1', 'Team battle'], 'Street Fighter 6': ['1v1', 'Team battle'], 'Marvel Rivals': ['6v6', '1v1 custom'], 'Teamfight Tactics': ['Solo lobby', 'Double Up'], 'Brawl Stars': ['Gem Grab 3v3', 'Brawl Ball 3v3', 'Solo Showdown', 'Duo Showdown'], 'Clash Royale': ['1v1', '2v2'], 'Mobile Legends: Bang Bang': ['Classic 5v5', 'Brawl 5v5'], 'Garena Free Fire': [br + 'Solo', br + 'Duo', br + 'Squad', 'Clash Squad 4v4'], 'PUBG: Battlegrounds': ['Solo', 'Duo', 'Squad'] };
+ const mapField = () => { $('#l-map').hidden = !$('#f-mode').value.startsWith('Creative'); };
+ const fillModes = () => { $('#f-mode').replaceChildren(...(MODES[$('#f-game').value] || ['Custom']).map(m => new Option(m, m))); mapField(); };
+ $('#f-game').addEventListener('change', fillModes); $('#f-mode').addEventListener('change', mapField); fillModes();
  let me = null, canAct = false, isAdmin = false, tab = location.hash === '#teams' ? 'teams' : 'tournaments';
  async function load() {
   const T = tab === 'tournaments', child = T ? 'tournament_entries' : 'team_members', key = T ? 'tournament_id' : 'team_id';
@@ -61,7 +66,8 @@
   const T = tab === 'tournaments', name = $('#f-name').value.trim(), description = $('#f-desc').value.trim() || null;
   if (name.length < 3) return note('Name must be at least 3 characters.', 1);
   let row = { name, game: $('#f-game').value, owner: me.id, description };
-  if (T) { const d = $('#f-date').value; row = { ...row, format: $('#f-format').value.trim() || 'Not specified', max_players: +$('#f-max').value || 16, starts_at: d ? new Date(d).toISOString() : null }; }
+  if (T) { const d = $('#f-date').value; row = { ...row, format: $('#f-format').value.trim() || 'Not specified', max_players: +$('#f-max').value || 16, starts_at: d ? new Date(d).toISOString() : null, mode: $('#f-mode').value, map_code: $('#l-map').hidden ? null : $('#f-map').value.trim() || null };
+   if (row.map_code && !/^\d{4}-\d{4}-\d{4}$/.test(row.map_code)) return note('The map code must look like 1234-1234-1234.', 1); }
   else { const tag = $('#f-tag').value.trim(); if (tag && !/^[A-Za-z0-9]{2,5}$/.test(tag)) return note('Tag must be 2–5 letters or numbers.', 1); row.tag = tag || null; }
   const { data, error } = await db.from(tab).insert(row).select('id').single();
   if (error) return note('Could not create it. The name may already exist.', 1);
