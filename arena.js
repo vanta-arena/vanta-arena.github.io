@@ -66,7 +66,7 @@
   const T = tab === 'tournaments', name = $('#f-name').value.trim(), description = $('#f-desc').value.trim() || null;
   if (name.length < 3) return note('Name must be at least 3 characters.', 1);
   let row = { name, game: $('#f-game').value, owner: me.id, description };
-  if (T) { const d = $('#f-date').value; row = { ...row, format: $('#f-format').value.trim() || 'Not specified', max_players: +$('#f-max').value || 16, starts_at: d ? new Date(d).toISOString() : null, mode: $('#f-mode').value, map_code: $('#l-map').hidden ? null : $('#f-map').value.trim() || null };
+  if (T) { const d = $('#f-date').value; row = { ...row, format: $('#f-format').value.trim() || 'Not specified', max_players: +$('#f-max').value || 16, starts_at: d ? new Date(d).toISOString() : null, mode: $('#f-mode').value, ...($('#f-region').value && { region: $('#f-region').value }), map_code: $('#l-map').hidden ? null : $('#f-map').value.trim() || null };
    if (row.map_code && !/^\d{4}-\d{4}-\d{4}$/.test(row.map_code)) return note('The map code must look like 1234-1234-1234.', 1); }
   else { const tag = $('#f-tag').value.trim(); if (tag && !/^[A-Za-z0-9]{2,5}$/.test(tag)) return note('Tag must be 2–5 letters or numbers.', 1); row.tag = tag || null; }
   const { data, error } = await db.from(tab).insert(row).select('id').single();
